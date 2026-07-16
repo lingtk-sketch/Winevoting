@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-955 text-slate-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BlindTaster Elite - Premium Tasting Companion</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Editorial typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        cabernet: {
+                            50: '#fdf2f3',
+                            100: '#fbe4e6',
+                            200: '#f7ccd1',
+                            300: '#f1a5af',
+                            400: '#e57485',
+                            500: '#d2475e',
+                            600: '#b91c1c',
+                            700: '#991b1b',
+                            800: '#7f1d1d',
+                            900: '#581010',
+                            950: '#320505',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .serif-title {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.1em;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.3);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(185, 28, 28, 0.4);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- NETLIFY HIDDEN CAPTURE FORMS -->
+    <form name="taster-flight-submissions" data-netlify="true" hidden>
+        <input type="text" name="form-name" value="taster-flight-submissions" />
+        <input type="text" name="taster_alias" />
+        <input type="text" name="flight_theme" />
+        <input type="text" name="compiled_tasting_data" />
+    </form>
+
+    <form name="taster-global-rankings" data-netlify="true" hidden>
+        <input type="text" name="form-name" value="taster-global-rankings" />
+        <input type="text" name="taster_alias" />
+        <input type="text" name="rank_1_wine" />
+        <input type="text" name="rank_2_wine" />
+        <input type="text" name="rank_3_wine" />
+    </form>
+
+    <!-- TOP HEADER BAR -->
+    <header class="sticky top-0 z-50 bg-slate-955/90 backdrop-blur-md border-b border-slate-800/80 px-4 py-3">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <svg class="w-6 h-6 text-red-500 animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                </svg>
+                <h1 class="serif-title text-base sm:text-lg font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-200 to-amber-200">
+                    BLINDTASTER <span class="text-xs font-sans font-light tracking-widest text-slate-400 px-1.5 py-0.5 bg-slate-900 border border-slate-800 rounded">ELITE</span>
+                </h1>
+            </div>
+
+            <div class="bg-slate-900/90 p-1 rounded-xl border border-slate-800/80 flex w-full sm:w-auto">
+                <button id="navDrinkerBtn" onclick="switchMainTab('drinker')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-extrabold tracking-wide transition-all duration-300 bg-gradient-to-r from-red-955 to-cabernet-900 text-red-100 shadow-lg shadow-red-950/40">
+                    <svg class="w-3.5 h-3.5 text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.519 1-3.14 1-4.864H11"/></svg>
+                    TASTING ROOM
+                </button>
+                <button id="navHostBtn" onclick="switchMainTab('host')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold tracking-wide transition-all duration-300 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31(2.37-2.37).996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    HOST CELLAR
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow max-w-4xl w-full mx-auto p-3 sm:p-6 space-y-6">
+
+        <!-- TOAST CONTAINER -->
+        <div id="toastNotification" class="hidden fixed bottom-6 right-6 z-50 max-w-sm w-[90%] bg-slate-900 border border-amber-500/50 shadow-2xl shadow-amber-955/20 rounded-xl p-4 transform transition-all duration-300">
+            <div class="flex items-start gap-3">
+                <span class="p-1.5 bg-amber-955/60 rounded-lg text-amber-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                </span>
+                <div class="flex-grow">
+                    <p id="toastMessage" class="text-xs text-slate-200 font-medium"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: DRINKER / TASTER WORKSPACE -->
+        <div id="drinkerWorkspace" class="space-y-6">
+            <div id="drinkerLoginCard" class="bg-gradient-to-b from-slate-900/90 to-slate-950 border border-slate-800/80 rounded-2xl p-5 sm:p-8 text-center space-y-5 max-w-md mx-auto shadow-xl">
+                <div class="inline-flex p-3 bg-red-955/40 rounded-full border border-red-900/40 text-red-400 mb-2">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                    </svg>
+                </div>
+                <h2 class="serif-title text-xl font-bold tracking-wider text-slate-100">Welcome, Connoisseur</h2>
+                <p class="text-xs text-slate-400 leading-relaxed max-w-xs mx-auto">
+                    Please secure a signature tasting alias below. Your ratings will match with the group instantly.
+                </p>
+                <div class="space-y-3 pt-2">
+                    <input type="text" id="tasterAliasInput" placeholder="e.g. Silk Palette, Tannin Duke" class="w-full bg-slate-900 border border-slate-800 focus:border-red-500/80 rounded-xl px-4 py-3 text-sm text-center font-bold tracking-wide focus:outline-none focus:ring-1 focus:ring-red-500/30 transition-all text-slate-200">
+                    <button onclick="registerDrinker()" class="w-full bg-gradient-to-r from-red-800 to-cabernet-700 hover:from-red-700 hover:to-cabernet-600 text-slate-100 rounded-xl py-3 text-xs font-black tracking-widest transition-all duration-200 active:scale-[0.98]">
+                        ENTER THE TASTING ROOM
+                    </button>
+                </div>
+            </div>
+
+            <div id="drinkerActiveArea" class="hidden space-y-6">
+                <div class="bg-gradient-to-r from-slate-900/90 to-slate-950 border border-slate-800/80 rounded-xl p-3 sm:p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-cabernet-900/80 border border-cabernet-700/50 flex items-center justify-center font-bold text-red-300 uppercase text-sm font-serif">
+                            <span id="drinkerInitial">T</span>
+                        </div>
+                        <div>
+                            <div class="text-[10px] uppercase font-bold tracking-widest text-slate-500">Taster Alias</div>
+                            <div id="drinkerNameDisplay" class="text-xs sm:text-sm font-extrabold text-slate-200">Tannin Duke</div>
+                        </div>
+                    </div>
+                    <button onclick="logoutDrinker()" class="text-[10px] text-slate-400 font-semibold hover:text-red-400 px-3 py-1.5 bg-slate-800/40 rounded-lg border border-slate-700/20">
+                        Exit Session
+                    </button>
+                </div>
+
+                <div id="drinkerNoActiveFlight" class="hidden bg-slate-900/40 border border-slate-800/80 rounded-2xl p-8 text-center space-y-3">
+                    <div class="text-amber-500/80 text-3xl">🍷</div>
+                    <h3 class="text-sm font-bold tracking-wider text-slate-200">No Active Flights Configured</h3>
+                    <p class="text-xs text-slate-400 max-w-sm mx-auto">
+                        Palate parameters are listening for host flight transmission. Syncing data automatically...
+                    </p>
+                </div>
+
+                <div id="drinkerFlightFormDeck" class="space-y-6"></div>
+                <div id="drinkerGlobalRankingContainer" class="space-y-6"></div>
+                <div id="drinkerGlobalStandingsContainer" class="space-y-6"></div>
+            </div>
+        </div>
+
+        <!-- VIEW: HOST / SOMMELIER CELLAR  -->
+        <div id="hostWorkspace" class="hidden space-y-6">
+            <div id="hostLockCard" class="bg-gradient-to-b from-slate-900/90 to-slate-950 border border-slate-800/80 rounded-2xl p-5 sm:p-8 text-center space-y-5 max-w-md mx-auto shadow-xl">
+                <div class="inline-flex p-3 bg-amber-955/40 rounded-full border border-amber-900/40 text-amber-500 mb-2">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+                    </svg>
+                </div>
+                <h2 class="serif-title text-xl font-bold tracking-wider text-slate-100">Sommelier Access Gate</h2>
+                <div class="space-y-3 pt-1">
+                    <input type="password" id="hostPasscodeField" placeholder="Enter Host Key" class="w-full bg-slate-900 border border-slate-800 focus:border-amber-500/80 rounded-xl px-4 py-3 text-sm text-center font-bold tracking-widest focus:outline-none focus:ring-1 focus:ring-amber-500/30 transition-all text-slate-200">
+                    <button onclick="attemptHostUnlock()" class="w-full bg-gradient-to-r from-amber-800 to-yellow-700 hover:from-amber-700 hover:to-yellow-600 text-slate-955 font-black rounded-xl py-3 text-xs tracking-widest transition-all duration-200 active:scale-[0.98]">
+                        UNLOCK HOST PANEL
+                    </button>
+                </div>
+            </div>
+
+            <div id="hostActiveArea" class="hidden space-y-6">
+                <div class="bg-gradient-to-r from-slate-900/90 to-slate-950 border border-slate-800/80 rounded-xl p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="text-[10px] uppercase font-bold tracking-widest text-amber-500">Host Cellar Operations</div>
+                        <div class="text-sm font-extrabold text-slate-200">Secure Cloud Synchronization Enabled</div>
+                    </div>
+                    <div class="flex items-center gap-2 w-full sm:w-auto flex-wrap">
+                        <button onclick="exportResultsToXLS()" class="flex-grow sm:flex-initial text-[10px] text-amber-400 font-extrabold hover:bg-slate-800 px-3 py-2 bg-slate-900 rounded-lg border border-amber-500/30 transition">
+                            📥 Export XLS/CSV
+                        </button>
+                        <button onclick="resetAllTastingsServer()" class="flex-grow sm:flex-initial text-[10px] text-red-400 font-extrabold hover:bg-red-955/20 px-3 py-2 bg-slate-900 rounded-lg border border-red-900/30 transition">
+                            Clear System Data
+                        </button>
+                        <button onclick="lockHostCellar()" class="flex-grow sm:flex-initial text-[10px] text-slate-400 font-semibold hover:text-slate-200 px-3 py-2 bg-slate-800/60 rounded-lg border border-slate-700/20 transition">
+                            Lock Console
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-b from-slate-900/80 to-slate-950 border border-slate-800/80 rounded-xl p-4 sm:p-5 space-y-4">
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                            <h3 class="text-xs font-bold tracking-widest uppercase text-slate-300">Live Connoisseur Registry</h3>
+                        </div>
+                        <span id="liveTasterCountBadge" class="text-[10px] bg-slate-900 px-2 py-0.5 rounded border border-slate-800 text-slate-400 font-bold">0 Active</span>
+                    </div>
+                    <div id="liveTastersRegistryDeck" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <div id="hostGlobalRankingsPanelContainer" class="space-y-4"></div>
+
+                <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl p-4 sm:p-5 space-y-4">
+                    <div class="flex items-center gap-2 pb-2 border-b border-slate-800">
+                        <span class="text-lg">🍇</span>
+                        <h3 class="text-xs font-bold tracking-widest uppercase text-slate-300">Generate New Tasting Flight</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-[10px] uppercase font-extrabold text-slate-400 mb-1">Flight Theme / Designation</label>
+                                <input type="text" id="newFlightTheme" placeholder="e.g. Napa Valley Cabs" class="w-full bg-slate-955 border border-slate-800 rounded-lg p-2.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500 font-medium">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-extrabold text-slate-400 mb-1">Total Wines in Blind Tasting</label>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="decrementWineFormCount()" class="w-9 h-9 bg-slate-955 border border-slate-800 rounded-lg flex items-center justify-center font-bold hover:bg-slate-800">-</button>
+                                    <span id="newFlightWineCountDisplay" class="w-12 text-center text-xs font-bold text-slate-100">3</span>
+                                    <button onclick="incrementWineFormCount()" class="w-9 h-9 bg-slate-955 border border-slate-800 rounded-lg flex items-center justify-center font-bold hover:bg-slate-800">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="block text-[10px] uppercase font-extrabold text-slate-400 mb-0.5">Configure True Labels (for unlock)</label>
+                            <div id="wineLabelsFormFields" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+                        </div>
+                    </div>
+                    <button onclick="createNewFlightServer()" class="w-full bg-gradient-to-r from-amber-700 via-amber-800 to-amber-900 hover:from-amber-600 hover:to-amber-800 text-slate-100 rounded-lg py-2.5 text-xs font-extrabold tracking-widest transition active:scale-95">
+                        PUBLISH BLIND FLIGHT TO CELLAR
+                    </button>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-xs font-black tracking-widest uppercase text-slate-400 flex items-center gap-2">
+                        <span>📋</span> Current Active Flights & Revelation Deck
+                    </h3>
+                    <div id="hostActiveFlightsDeck" class="space-y-4"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-955 py-6 border-t border-slate-900 text-center text-[10px] text-slate-500">
+        <p class="serif-title uppercase tracking-widest font-bold text-slate-400 mb-1">BlindTaster Elite</p>
+        <p>&copy; 2026 Sommelier Dashboard. Premium multi-user serverless calibration.</p>
+    </footer>
+
+    <!-- INTERACTION & DATA PERSISTENCE ENGINE -->
+    <script>
+        const SECURE_PASSCODE = "keepDr1nking";
+        
+        let appState = {
+            currentMode: 'drinker',
+            isHostUnlocked: false,
+            currentDrinker: null,
+            liveTasters: [],
+            flights: [],
+            submissions: [],
+            globalRankingEnabled: false,
+            globalRankingsPublished: false,
+            globalRankings: []
+        };
+
+        function triggerToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        // --- CLOUD SYNC METHOD (NETLIFY SERVERLESS INTERFACE) ---
+        async function syncWithCloudEngine(action = "read", payload = {}) {
+            try {
+                const response = await fetch("/.netlify/functions/tasting-session", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action, payload, taster: appState.currentDrinker })
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    const storedMode = appState.currentMode;
+                    const storedUnlock = appState.isHostUnlocked;
+                    const storedDrinker = appState.currentDrinker;
+
+                    appState = data;
+
+                    appState.currentMode = storedMode;
+                    appState.isHostUnlocked = storedUnlock;
+                    appState.currentDrinker = storedDrinker;
+
+                    renderApp();
+                }
+            } catch (err) {
+                console.error("Synchronization delay:", err);
+            }
+        }
+
+        // Automatic background loop[cite: 4]
+        setInterval(() => {
+            syncWithCloudEngine("read");
+        }, 4000);
+
+        function registerDrinker() {
+            const aliasInput = document.getElementById('tasterAliasInput');
+            const name = aliasInput.value.trim();
+            if (!name) return triggerToast("Please enter an elegant tasting alias.");
+
+            appState.currentDrinker = name;
+            renderApp(); 
+            syncWithCloudEngine("joinRegistry");
+        }
+
+        function logoutDrinker() {
+            if (appState.currentDrinker) {
+                syncWithCloudEngine("leaveRegistry");
+                appState.currentDrinker = null;
+            }
+            renderApp();
+        }
+
+        async function createNewFlightServer() {
+            const theme = document.getElementById('newFlightTheme').value.trim();
+            if (!theme) return triggerToast("Please provide a Flight Theme.");
+
+            const wines = [];
+            const letters = ["A", "B", "C", "D", "E", "F", "G", "H"];
+            for (let i = 0; i < currentFormWines; i++) {
+                const inputVal = document.getElementById(`formWineLabel-${i}`).value.trim();
+                wines.push({
+                    placeholder: `Wine ${letters[i] || (i + 1)}`,
+                    label: inputVal || `Secret Selection ${letters[i]}`
+                });
+            }
+
+            document.getElementById('newFlightTheme').value = "";
+            setFormWineCount(3);
+            triggerToast("Publishing flight to cloud cellar...");
+
+            await syncWithCloudEngine("createFlight", { theme, wines });
+        }
+
+        async function submitScoreSheet(flightId) {
+            if (!appState.currentDrinker) return;
+            const flight = appState.flights.find(f => f.id === flightId);
+            const drinkerSub = getOrCreateSubmission(flightId);
+
+            if (drinkerSub) {
+                for (let i = 0; i < flight.wines.length; i++) {
+                    const scoreInput = document.getElementById(`scoreRange-${flightId}-${i}`);
+                    drinkerSub.ratings[i].score = scoreInput ? parseInt(scoreInput.value) : 15;
+                }
+            }
+
+            try {
+                let flatData = "";
+                flight.wines.forEach((w, idx) => {
+                    flatData += `${w.placeholder}: ${drinkerSub.ratings[idx].score}pts (${drinkerSub.ratings[idx].notes.join('/')}) | `;
+                });
+                const params = new URLSearchParams({
+                    "form-name": "taster-flight-submissions",
+                    "taster_alias": appState.currentDrinker,
+                    "flight_theme": flight.theme,
+                    "compiled_tasting_data": flatData
+                });
+                fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: params });
+            } catch(e){}
+
+            await syncWithCloudEngine("submitScores", { submission: drinkerSub });
+            triggerToast("Tasting sheet submitted to backend server store!");
+        }
+
+        async function submitGlobalRankings() {
+            if (!appState.currentDrinker) return;
+            const r1 = document.getElementById('globalRank1').value;
+            const r2 = document.getElementById('globalRank2').value;
+            const r3 = document.getElementById('globalRank3').value;
+
+            if (r1 === "-1" || r2 === "-1" || r3 === "-1") return triggerToast("Complete all 3 choices.");
+            if (r1 === r2 || r1 === r3 || r2 === r3) return triggerToast("Select unique wines.");
+
+            try {
+                const params = new URLSearchParams({
+                    "form-name": "taster-global-rankings",
+                    "taster_alias": appState.currentDrinker,
+                    "rank_1_wine": r1,
+                    "rank_2_wine": r2,
+                    "rank_3_wine": r3
+                });
+                fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: params });
+            } catch(e){}
+
+            await syncWithCloudEngine("submitGlobalRankings", { rankings: [r1, r2, r3] });
+            triggerToast("Global Podium choices fully finalized!");
+        }
+
+        async function toggleRevealFlight(flightId) { await syncWithCloudEngine("toggleReveal", { flightId }); }
+        async function togglePublishCloud(flightId) { await syncWithCloudEngine("toggleCloud", { flightId }); }
+        async function deleteFlight(flightId) { await syncWithCloudEngine("deleteFlight", { flightId }); }
+        async function toggleGlobalRankingEnabled() { await syncWithCloudEngine("toggleGlobalRanking"); }
+        async function togglePublishGlobalRankings() { await syncWithCloudEngine("togglePublishGlobalRankings"); }
+        async function resetAllTastingsServer() { if(confirm("Reset entire cloud cache database?")) await syncWithCloudEngine("resetAll"); }
+
+        // --- DOWNSTREAM LOCAL UI BEHAVIORS ---
+        function attemptHostUnlock() {
+            if (document.getElementById('hostPasscodeField').value.trim() === SECURE_PASSCODE) {
+                appState.isHostUnlocked = true;
+                renderApp(); 
+                syncWithCloudEngine("read");
+            } else {
+                triggerToast("Invalid key pattern.");
+            }
+        }
+
+        function lockHostCellar() {
+            appState.isHostUnlocked = false;
+            renderApp();
+        }
+
+        function getOrCreateSubmission(flightId) {
+            let sub = appState.submissions.find(s => s.drinker === appState.currentDrinker && s.flightId === flightId);
+            if (!sub) {
+                sub = { drinker: appState.currentDrinker, flightId: flightId, ratings: {}, favouriteWineIndex: -1 };
+                const flight = appState.flights.find(f => f.id === flightId);
+                if (flight) {
+                    flight.wines.forEach((_, idx) => { sub.ratings[idx] = { score: 15, notes: [] }; });
+                }
+                appState.submissions.push(sub);
+            }
+            return sub;
+        }
+
+        function switchMainTab(target) {
+            appState.currentMode = target;
+            const drinkerBtn = document.getElementById('navDrinkerBtn');
+            const hostBtn = document.getElementById('navHostBtn');
+            if (target === 'drinker') {
+                drinkerBtn.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-extrabold tracking-wide transition-all duration-300 bg-gradient-to-r from-red-955 to-cabernet-900 text-red-100 shadow-lg shadow-red-950/40";
+                hostBtn.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold tracking-wide transition-all duration-300 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50";
+            } else {
+                hostBtn.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-extrabold tracking-wide transition-all duration-300 bg-gradient-to-r from-amber-955 to-amber-900 text-amber-100 shadow-lg shadow-amber-955/40";
+                drinkerBtn.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold tracking-wide transition-all duration-300 text-slate-400 hover:text-slate-100 hover:bg-slate-800/50";
+            }
+            renderApp();
+        }
+
+        let currentFormWines = 3;
+        function setFormWineCount(count) {
+            currentFormWines = Math.max(1, Math.min(8, count));
+            document.getElementById('newFlightWineCountDisplay').textContent = currentFormWines;
+            const fieldsContainer = document.getElementById('wineLabelsFormFields');
+            fieldsContainer.innerHTML = "";
+            const letters = ["A", "B", "C", "D", "E", "F", "G", "H"];
+            for (let i = 0; i < currentFormWines; i++) {
+                fieldsContainer.innerHTML += `
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] text-slate-400 font-bold w-12">Wine ${letters[i]}:</span>
+                        <input type="text" id="formWineLabel-${i}" placeholder="E.g. Estate Pinot 2022" class="flex-grow bg-slate-955 border border-slate-800 rounded px-2 py-1 text-xs text-slate-900 focus:outline-none focus:border-amber-500 font-medium">
+                    </div>`;
+            }
+        }
+        function incrementWineFormCount() { setFormWineCount(currentFormWines + 1); }
+        function decrementWineFormCount() { setFormWineCount(currentFormWines - 1); }
+
+        function setFavouriteWine(flightId, wineIdx) {
+            if (!appState.currentDrinker) return;
+            let sub = getOrCreateSubmission(flightId);
+            sub.favouriteWineIndex = sub.favouriteWineIndex === wineIdx ? -1 : wineIdx;
+            syncWithCloudEngine("submitScores", { submission: sub });
+        }
+
+        function adjustTastingScore(flightId, wineIdx, amount) {
+            const input = document.getElementById(`scoreRange-${flightId}-${wineIdx}`);
+            if (input) {
+                let val = Math.max(0, Math.min(20, (parseInt(input.value) || 15) + amount));
+                input.value = val;
+                document.getElementById(`scoreValDisplay-${flightId}-${wineIdx}`).textContent = `${val} pts`;
+                let sub = getOrCreateSubmission(flightId);
+                sub.ratings[wineIdx].score = val;
+            }
+        }
+
+        function toggleSensoryPill(flightId, wineIdx, tag, elementId) {
+            let sub = getOrCreateSubmission(flightId);
+            let notes = sub.ratings[wineIdx].notes;
+            const finishOptions = ["Short", "Medium", "Long", "Very Long"];
+
+            if (finishOptions.includes(tag)) {
+                let currentIdx = notes.indexOf(tag);
+                if (currentIdx !== -1) notes.splice(currentIdx, 1);
+                else {
+                    finishOptions.forEach(opt => { let i = notes.indexOf(opt); if(i !== -1) notes.splice(i, 1); });
+                    notes.push(tag);
+                }
+            } else {
+                let idx = notes.indexOf(tag);
+                if (idx === -1) notes.push(tag); else notes.splice(idx, 1);
+            }
+            syncWithCloudEngine("submitScores", { submission: sub });
+        }
+
+        function getGlobalStandings() {
+            const winePoints = {};
+            const favouriteTasters = {};
+            appState.flights.forEach(f => {
+                f.wines.forEach((_, idx) => {
+                    winePoints[`${f.id}:${idx}`] = 0;
+                    favouriteTasters[`${f.id}:${idx}`] = [];
+                });
+            });
+            appState.submissions.forEach(sub => {
+                if (sub.favouriteWineIndex !== -1) {
+                    favouriteTasters[`${sub.flightId}:${sub.favouriteWineIndex}`]?.push(sub.drinker);
+                }
+            });
+            appState.globalRankings.forEach(g => {
+                g.rankings.forEach((rid, rIdx) => {
+                    if(winePoints[rid] !== undefined) winePoints[rid] += (3 - rIdx);
+                });
+            });
+            return appState.flights.flatMap(f => f.wines.map((w, idx) => ({
+                wineId: `${f.id}:${idx}`, placeholder: w.placeholder, label: w.label,
+                flightNumber: f.number, flightTheme: f.theme, revealed: f.revealed,
+                points: winePoints[`${f.id}:${idx}`] || 0, favourites: favouriteTasters[`${f.id}:${idx}`] || []
+            }))).sort((a,b) => b.points - a.points);
+        }
+
+        function exportResultsToXLS() {
+            try {
+                let csv = "\uFEFF--- FLIGHTS TABLES ---\nFlight,Theme,Designation,Label,Avg,Favs\n";
+                appState.flights.forEach(f => {
+                    const subs = appState.submissions.filter(s => s.flightId === f.id);
+                    f.wines.forEach((w, idx) => {
+                        const scs = subs.map(s => s.ratings[idx]?.score).filter(v => v !== undefined);
+                        const avg = scs.length ? (scs.reduce((a,b)=>a+b,0)/scs.length).toFixed(1) : "N/A";
+                        csv += `"${f.number}","${f.theme}","${w.placeholder}","${w.label}","${avg}","${subs.filter(s=>s.favouriteWineIndex===idx).length}"\n`;
+                    });
+                });
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(blob);
+                link.download = `results_${Date.now()}.csv`;
+                link.click();
+            } catch(e) { triggerToast("Export mismatch."); }
+        }
+
+        // --- CONSOLIDATED VIEW MANAGER CONTROLLER LOOP ---
+        function renderApp() {
+            const nowMode = appState.currentMode;
+            
+            if (nowMode === 'drinker') {
+                document.getElementById('drinkerWorkspace').classList.remove('hidden');
+                document.getElementById('hostWorkspace').classList.add('hidden');
+            } else {
+                document.getElementById('drinkerWorkspace').classList.add('hidden');
+                document.getElementById('hostWorkspace').classList.remove('hidden');
+            }
+
+            if (appState.currentDrinker) {
+                document.getElementById('drinkerLoginCard').classList.add('hidden');
+                document.getElementById('drinkerActiveArea').classList.remove('hidden');
+                document.getElementById('drinkerNameDisplay').textContent = appState.currentDrinker;
+                document.getElementById('drinkerInitial').textContent = appState.currentDrinker.charAt(0);
+            } else {
+                document.getElementById('drinkerLoginCard').classList.remove('hidden');
+                document.getElementById('drinkerActiveArea').classList.add('hidden');
+            }
+
+            if (appState.isHostUnlocked) {
+                document.getElementById('hostLockCard').classList.add('hidden');
+                document.getElementById('hostActiveArea').classList.remove('hidden');
+            } else {
+                document.getElementById('hostLockCard').classList.remove('hidden');
+                document.getElementById('hostActiveArea').classList.add('hidden');
+            }
+
+            // Draw Sommelier Cellar Panels
+            if (nowMode === 'host' && appState.isHostUnlocked) {
+                document.getElementById('liveTasterCountBadge').textContent = `${appState.liveTasters.length} Active Tasters`;
+                const deck = document.getElementById('liveTastersRegistryDeck');
+                if(!appState.liveTasters.length) {
+                    deck.innerHTML = `<div class="col-span-2 text-center text-xs text-slate-500 py-4">Waiting room clean. Awaiting remote connoisseur entry...</div>`;
+                } else {
+                    deck.innerHTML = appState.liveTasters.map(t => {
+                        const count = appState.submissions.filter(s => s.drinker === t).length;
+                        return `<div class="bg-slate-955 border border-slate-800 rounded-xl p-3 flex justify-between items-center text-xs font-bold"><span>🟢 ${t}</span><span class="text-slate-400">${count} / ${appState.flights.length} Sheets</span></div>`;
+                    }).join('');
+                }
+
+                let rDeck = document.getElementById('hostGlobalRankingsPanelContainer');
+                if(appState.globalRankingEnabled) {
+                    const standings = getGlobalStandings();
+                    rDeck.innerHTML = `
+                        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold text-amber-400">
+                                <span>🏆 AGGREGATED STANDINGS</span>
+                                <button onclick="togglePublishGlobalRankings()" class="px-2 py-1 bg-amber-955 rounded text-[10px] text-amber-200">
+                                    ${appState.globalRankingsPublished ? 'Retract View' : 'Publish to Drinkers'}
+                                </button>
+                            </div>
+                            <div class="space-y-1">
+                                ${standings.map(s => `
+                                    <div class="text-[11px] bg-slate-955 p-2 rounded text-slate-300">
+                                        <b>${s.revealed ? s.label : s.placeholder}</b> (Flight ${s.flightNumber}): <span class="text-amber-400">${s.points} Borda pts</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>`;
+                } else {
+                    rDeck.innerHTML = `<button onclick="toggleGlobalRankingEnabled()" class="w-full py-2 bg-slate-900 border border-slate-800 text-xs text-amber-400 rounded-lg">Activate Global Multi-Flight Vote Podiums</button>`;
+                }
+
+                // Fixed loop structure parameters using string literal blocks to avoid calculation exceptions
+                document.getElementById('hostActiveFlightsDeck').innerHTML = appState.flights.map(f => {
+                    const subs = appState.submissions.filter(s => s.flightId === f.id);
+                    return `
+                        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <div>Flight ${f.number}: ${f.theme}</div>
+                                <div class="flex gap-1">
+                                    <button onclick="togglePublishCloud('${f.id}')" class="px-2 py-1 text-[10px] rounded ${f.cloudPublished ? 'bg-emerald-955 text-emerald-300' : 'bg-slate-800 text-slate-400'}">Cloud Word</button>
+                                    <button onclick="toggleRevealFlight('${f.id}')" class="px-2 py-1 text-[10px] rounded ${f.revealed ? 'bg-amber-955 text-amber-300' : 'bg-slate-800 text-slate-400'}">${f.revealed ? 'Hide' : 'Reveal'}</button>
+                                    <button onclick="deleteFlight('${f.id}')" class="px-2 py-1 text-[10px] bg-red-955 text-red-300 rounded">X</button>
+                                </div>
+                            </div>
+                            ${f.wines.map((w, wIdx) => {
+                                const scs = subs.map(s => s.ratings[wIdx]?.score).filter(v => v !== undefined);
+                                const avg = scs.length ? (scs.reduce((a, b) => a + b, 0) / scs.length).toFixed(1) : "N/A";
+                                return `
+                                    <div class="text-[11px] bg-slate-955 p-2 rounded flex justify-between">
+                                        <span>${w.placeholder}: <b>${f.revealed ? w.label : 'Hidden'}</b></span>
+                                        <span class="text-amber-400">Avg: ${avg}</span>
+                                    </div>`;
+                            }).join('')}
+                        </div>`;
+                }).join('');
+            }
+
+            // Draw Remote Palate Drinker Forms
+            if (nowMode === 'drinker' && appState.currentDrinker) {
+                const deck = document.getElementById('drinkerFlightFormDeck');
+                if(!appState.flights.length) {
+                    document.getElementById('drinkerNoActiveFlight').classList.remove('hidden');
+                    deck.innerHTML = "";
+                } else {
+                    document.getElementById('drinkerNoActiveFlight').classList.add('hidden');
+                    deck.innerHTML = appState.flights.map(f => {
+                        const mySub = appState.submissions.find(s => s.drinker === appState.currentDrinker && s.flightId === f.id);
+                        return `
+                            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl space-y-4">
+                                <div class="text-xs font-bold text-red-400 border-b border-slate-800 pb-2">Flight ${f.number}: ${f.theme}</div>
+                                ${f.wines.map((w, idx) => {
+                                    const score = mySub?.ratings[idx]?.score ?? 15;
+                                    const isFav = mySub?.favouriteWineIndex === idx;
+                                    const tags = ["Cherry", "Vanilla", "Oak", "Earth", "Bold", "Smooth", "Short", "Long"];
+                                    return `
+                                        <div class="bg-slate-955 p-3 rounded-xl border border-slate-800/60 space-y-2">
+                                            <div class="flex justify-between items-center text-xs font-bold">
+                                                <span>${w.placeholder}${f.revealed ? ' - ' + w.label : ''}</span>
+                                                <button onclick="setFavouriteWine('${f.id}', ${idx})" class="text-[10px] ${isFav ? 'text-rose-400' : 'text-slate-500'}">❤️ Fav</button>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <button onclick="adjustTastingScore('${f.id}', ${idx}, -1)" class="px-2 py-1 bg-slate-900 border border-slate-800 rounded text-xs">-1</button>
+                                                <input type="range" id="scoreRange-${f.id}-${idx}" min="0" max="20" value="${score}" class="flex-grow h-1 accent-red-600" oninput="document.getElementById('scoreValDisplay-${f.id}-${idx}').textContent = this.value + ' pts'">
+                                                <span id="scoreValDisplay-${f.id}-${idx}" class="text-xs font-bold text-amber-400 min-w-[40px] text-center">${score} pts</span>
+                                                <button onclick="adjustTastingScore('${f.id}', ${idx}, 1)" class="px-2 py-1 bg-slate-900 border border-slate-800 rounded text-xs">+1</button>
+                                            </div>
+                                            <div class="flex flex-wrap gap-1 mt-2">
+                                                ${tags.map(t => {
+                                                    const active = mySub?.ratings[idx]?.notes?.includes(t);
+                                                    return `<span onclick="toggleSensoryPill('${f.id}', ${idx}, '${t}', '')" class="px-2 py-0.5 rounded text-[10px] cursor-pointer ${active ? 'bg-red-955 border border-red-800 text-red-200' : 'bg-slate-900 border border-slate-800 text-slate-400'}">${t}</span>`;
+                                                }).join('')}
+                                            </div>
+                                        </div>`;
+                                }).join('')}
+                                <button onclick="submitScoreSheet('${f.id}')" class="w-full bg-red-800 py-2 rounded-xl text-xs font-bold">Transmit Tasting Sheet to Server Context</button>
+                            </div>`;
+                    }).join('');
+
+                    let voteDeck = document.getElementById('drinkerGlobalRankingContainer');
+                    if(appState.globalRankingEnabled) {
+                        voteDeck.innerHTML = `
+                            <div class="bg-slate-900 border border-amber-900/30 p-4 rounded-xl space-y-2 text-xs">
+                                <div class="font-bold text-amber-400">🥇 Server Active Multi-Flight Grand Podium Vote</div>
+                                <select id="globalRank1" class="w-full bg-slate-955 p-2 rounded border border-slate-800 text-slate-900">
+                                    <option value="-1">Select 1st Choice</option>
+                                    ${appState.flights.flatMap(f => f.wines.map((w,i)=>`<option value="${f.id}:${i}">Flight ${f.number} - ${w.placeholder}</option>`)).join('')}
+                                </select>
+                                <select id="globalRank2" class="w-full bg-slate-955 p-2 rounded border border-slate-800 text-slate-900">
+                                    <option value="-1">Select 2nd Choice</option>
+                                    ${appState.flights.flatMap(f => f.wines.map((w,i)=>`<option value="${f.id}:${i}">Flight ${f.number} - ${w.placeholder}</option>`)).join('')}
+                                </select>
+                                <select id="globalRank3" class="w-full bg-slate-955 p-2 rounded border border-slate-800 text-slate-900">
+                                    <option value="-1">Select 3rd Choice</option>
+                                    ${appState.flights.flatMap(f => f.wines.map((w,i)=>`<option value="${f.id}:${i}">Flight ${f.number} - ${w.placeholder}</option>`)).join('')}
+                                </select>
+                                <button onclick="submitGlobalRankings()" class="w-full bg-gradient-to-r from-amber-800 to-yellow-700 py-2 rounded-xl font-bold text-slate-955">Archive Global Standings</button>
+                            </div>`;
+                    } else { voteDeck.innerHTML = ""; }
+
+                    let standDeck = document.getElementById('drinkerGlobalStandingsContainer');
+                    if(appState.globalRankingsPublished) {
+                        const standings = getGlobalStandings();
+                        standDeck.innerHTML = `
+                            <div class="bg-slate-900 p-4 rounded-xl space-y-2 text-xs">
+                                <div class="font-bold text-amber-400">🏆 FINAL COMMUNAL PODIUM WINNERS</div>
+                                ${standings.map(s => `<div class="bg-slate-955 p-2 rounded"><b>${s.revealed ? s.label : s.placeholder}</b>: ${s.points} points accumulated</div>`).join('')}
+                            </div>`;
+                    } else { standDeck.innerHTML = ""; }
+                }
+            }
+        }
+
+        window.onload = function() { 
+            setFormWineCount(3); 
+            syncWithCloudEngine("read"); 
+        };
+    </script>
+</body>
+</html>
